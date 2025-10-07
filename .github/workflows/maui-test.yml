@@ -28,16 +28,17 @@ jobs:
       - name: Installeer .NET SDK
         uses: actions/setup-dotnet@v3
         with:
-          dotnet-version: '8.0.x' # Gebruik de juiste versie voor MAUI
+          dotnet-version: '8.0.x'
 
-      - name: Installeer enkel MAUI workloads die nodig zijn voor Windows
+      # Installeer alleen de Windows workload om de build sneller te maken
+      - name: Installeer alleen MAUI workload voor Windows
         run: dotnet workload install maui-windows
 
       - name: Herstel afhankelijkheden
-        run: dotnet restore
+        run: dotnet restore --disable-parallel
 
-      - name: Bouw enkel de Windows target
-        run: dotnet build --configuration Release -f net8.0-windows
+      - name: Bouw de applicatie (alleen Windows workload)
+        run: dotnet build --configuration Release --no-restore /m
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
@@ -45,7 +46,7 @@ jobs:
           name: GroceryApp-build
           path: |
             **/bin/Release/
-            !**/*.pdb   # Optioneel: exclude symbol files
+            !**/*.pdb   # optioneel: exclude symbol files
 
       - name: Voer unit tests uit en genereer resultaten
         run: dotnet test --configuration Release --no-restore --no-build --verbosity normal --logger "trx;LogFileName=test_results.trx" --results-directory ./TestResults
