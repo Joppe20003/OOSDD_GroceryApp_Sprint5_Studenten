@@ -6,12 +6,8 @@ namespace Grocery.Core.Interfaces.Services
     {
         public List<Category> GetAll();
 
+        public Category? Get(int? id);
+
         public Category Add(Category item);
-
-        public Category? Delete(Category item);
-
-        public Category? Get(int id);
-
-        public Category? Update(Category item);
     }
 }
