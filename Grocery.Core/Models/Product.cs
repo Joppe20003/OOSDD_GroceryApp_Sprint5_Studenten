@@ -6,11 +6,16 @@ namespace Grocery.Core.Models
     {
         [ObservableProperty]
         public int stock;
-        public DateOnly ShelfLife { get; set; }
-        public Product(int id, string name, int stock) : this(id, name, stock, default) { }
 
-        public Product(int id, string name, int stock, DateOnly shelfLife) : base(id, name) 
+        [ObservableProperty]
+        public double price;
+
+        public DateOnly ShelfLife { get; set; }
+        public Product(int id, string name, double price, int stock) : this(id, name, price, stock, default) { }
+
+        public Product(int id, string name, double price, int stock, DateOnly shelfLife) : base(id, name) 
         {
+            Price = price;
             Stock = stock;
             ShelfLife = shelfLife;
         }
